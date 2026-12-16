@@ -1,4 +1,4 @@
-import { name } from "nodemailer/lib/package-info.js"
+
 import z, { email, string } from "zod"
 
 

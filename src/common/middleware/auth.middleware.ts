@@ -1,7 +1,7 @@
 import jwt, { JwtPayload } from "jsonwebtoken"
 import { env } from "../service/env.service.js"
 import { BadRequestException } from "../exciption/Erorr.exciptions.js"
-import { NextFunction } from "express"
+import { NextFunction,Response } from "express"
 import { IReq } from "../Interface/Ireq.interface.js"
 
 

@@ -15,7 +15,7 @@ export const validation= (Schema:validationShema)=>{
         let validationError:{key:validationkey,issue:ZodError["issues"]}[]=[]
         for (const key of Object.keys(Schema) as validationkey[]){
             if (!Schema[key]) {
-                continue
+                continue;
             }
             const value= Schema[key].safeParse(req[key])//schema.body=req.body =save
             if (!value.success) {

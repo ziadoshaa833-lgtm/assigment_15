@@ -21,12 +21,12 @@ export const generateAccessToken=(RefreshToken:string)=>{
         case "admin":
         signture =env.adminsignture as string
         refershsignture=env.adminRefreshsignture as string
-        aud:"admin"
+        aud="admin"
         break;
         default:
         signture=env.usersignture as string
         refershsignture=env.userRefreshsignture as string
-        aud:"user"
+        aud="user"
     }
     let decodedRefreshToken=jwt.verify(RefreshToken,refershsignture) as JwtPayload
     let AccessToken=jwt.sign({id:decodedRefreshToken.id},signture,{expiresIn:"30 min",audience:aud}) 
@@ -42,14 +42,15 @@ export const generateToken=(user:IUser)=>{
         case "admin":
             signture=env.adminsignture as string 
             refereshsignture=env.adminRefreshsignture as string 
-            aud:"admin"
+            aud="admin"
             break;
             default:
              signture=env.usersignture as string
              refereshsignture=env.userRefreshsignture as string 
-             aud:"user"  
+             aud="user"  
     } 
-             let AccessToken=jwt.sign({id:user._id},signture,{expiresIn:"30",audience:aud}) 
+    
+             let AccessToken=jwt.sign({id:user._id},signture,{expiresIn:"30m",audience:aud}) 
              let RefreshToken=jwt.sign({id:user._id},refereshsignture,{expiresIn:"1y",audience:aud}) 
              return {AccessToken,RefreshToken}
             

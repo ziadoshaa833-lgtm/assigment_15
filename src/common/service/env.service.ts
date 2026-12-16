@@ -18,6 +18,7 @@ const adminRefreshsignture=process.env.REFRESH_SIGNTURE_ADMIN
 const emailuser=process.env.EMAIL
 const apppassword=process.env.APP_PASS
 const redis_url=process.env.REDIS_KEY
+const client_Id=process.env.Client_ID
 
 
 
@@ -32,7 +33,8 @@ export const env={
     adminRefreshsignture,
     emailuser,
     apppassword,
-    redis_url
+    redis_url,
+    client_Id
 
 
 }

@@ -11,9 +11,13 @@ const cors_1 = __importDefault(require("cors"));
 const express_rate_limit_1 = __importDefault(require("express-rate-limit"));
 const connection_1 = require("./common/database/connection");
 const redis_service_1 = require("./common/service/redis.service");
+const user_controller_1 = __importDefault(require("./module/user/user.controller"));
+// import { gqlschema } from "./module/gql/schema.gql"
+// import { createHandler } from "graphql-http/lib/use/express"
 const app = (0, express_1.default)();
-app.use("auth", auth_controller_1.default);
 app.use(express_1.default.json());
+app.use("/auth", auth_controller_1.default);
+app.use("/user", user_controller_1.default);
 app.use(Handling_erorr_1.globalHandlingError);
 const limit = (0, express_rate_limit_1.default)({
     windowMs: 10 * 60 * 1000,
@@ -24,6 +28,7 @@ app.use(limit);
 app.use((0, cors_1.default)({
     origin: "*"
 }));
+//app.all('/graphql' , createHandler({schema:gqlschema}))
 (0, connection_1.databaseConnection)();
 redis_service_1.redisService.connect();
 app.listen(env_service_1.env.port, () => {

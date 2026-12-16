@@ -6,6 +6,12 @@ import cors from "cors"
 import rateLimit from "express-rate-limit"
 import { databaseConnection } from "./common/database/connection"
 import { redisService } from "./common/service/redis.service"
+import userRouter from "./module/user/user.controller"
+// import { gqlschema } from "./module/gql/schema.gql"
+// import { createHandler } from "graphql-http/lib/use/express"
+
+
+
 
 
 
@@ -15,9 +21,14 @@ import { redisService } from "./common/service/redis.service"
 
 
 const app=express()
-app.use("auth",authRouter)
 app.use(express.json())
+app.use("/auth",authRouter)
+app.use("/user",userRouter)
 app.use(globalHandlingError)
+
+
+
+
 
 
 const limit =rateLimit({
@@ -29,6 +40,7 @@ app.use(limit)
 app.use(cors({
     origin:"*"
 }))
+//app.all('/graphql' , createHandler({schema:gqlschema}))
 
 
 
@@ -38,8 +50,7 @@ redisService.connect()
 
 
 
-
-
+ 
 
 
 

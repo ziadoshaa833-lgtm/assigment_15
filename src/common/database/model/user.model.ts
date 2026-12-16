@@ -1,7 +1,8 @@
 import mongoose,{Types} from "mongoose";
 import { IUser } from "../../Interface/Iuser.interface";
-import { RoleEnums } from "../../enums/user.enum";
-import { string } from "zod";
+import { RoleEnums, StatusEnum } from "../../enums/user.enum";
+
+
 
 
 
@@ -41,11 +42,35 @@ export const userSchema=new mongoose.Schema<IUser>({
         default:RoleEnums.user
 
     },
+    following:[{
+        type:Types.ObjectId,
+        ref:"user",
+        default:[]
+        
+    }],
+    followers:[{
+        type:Types.ObjectId,
+        ref:"user",
+        default:[]
+    }],
     _id:{
-        type:String
+        type:Types.ObjectId,
+        default:()=>new Types.ObjectId()
 
-    }
+    },
+    isprivate:{
+        type:Boolean,
+        default:false
+    },
+    followRequest:[{
+        senderId:{type:mongoose.Schema.ObjectId,ref:"user"},
+        status:{type:String,enum:Object.values(StatusEnum),default:StatusEnum.pending},
+        
+    }],
+     
 
-})
-
+}
+ 
+)
+console.log(StatusEnum.pending)
 export const usermodel= mongoose.model("user",userSchema)

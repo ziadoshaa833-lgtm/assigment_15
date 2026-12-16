@@ -19,12 +19,12 @@ const generateAccessToken = (RefreshToken) => {
         case "admin":
             signture = env_service_1.env.adminsignture;
             refershsignture = env_service_1.env.adminRefreshsignture;
-            aud: "admin";
+            aud = "admin";
             break;
         default:
             signture = env_service_1.env.usersignture;
             refershsignture = env_service_1.env.userRefreshsignture;
-            aud: "user";
+            aud = "user";
     }
     let decodedRefreshToken = jsonwebtoken_1.default.verify(RefreshToken, refershsignture);
     let AccessToken = jsonwebtoken_1.default.sign({ id: decodedRefreshToken.id }, signture, { expiresIn: "30 min", audience: aud });
@@ -39,14 +39,14 @@ const generateToken = (user) => {
         case "admin":
             signture = env_service_1.env.adminsignture;
             refereshsignture = env_service_1.env.adminRefreshsignture;
-            aud: "admin";
+            aud = "admin";
             break;
         default:
             signture = env_service_1.env.usersignture;
             refereshsignture = env_service_1.env.userRefreshsignture;
-            aud: "user";
+            aud = "user";
     }
-    let AccessToken = jsonwebtoken_1.default.sign({ id: user._id }, signture, { expiresIn: "30", audience: aud });
+    let AccessToken = jsonwebtoken_1.default.sign({ id: user._id }, signture, { expiresIn: "30m", audience: aud });
     let RefreshToken = jsonwebtoken_1.default.sign({ id: user._id }, refereshsignture, { expiresIn: "1y", audience: aud });
     return { AccessToken, RefreshToken };
 };

@@ -23,4 +23,8 @@ router.get("/get_user", auth_middleware_1.auth, async (req, res, next) => {
     let data = await auth_service_1.default.getuserById(req.userid);
     (0, Success_responce_1.successResponce)({ res, message: "get all user", data });
 });
+router.get("/verfiy/:token", async (req, res, next) => {
+    let data = await auth_service_1.default.verfiy(req.params.token);
+    (0, Success_responce_1.successResponce)({ res, message: "verfiy user", data });
+});
 exports.default = router;
