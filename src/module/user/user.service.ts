@@ -3,7 +3,6 @@ import { usermodel } from "../../common/database/model/user.model";
 import { IUser } from "../../common/Interface/Iuser.interface";
 import { BadRequestException, NotfoundException } from "../../common/exciption/Erorr.exciptions";
 import { Types } from "mongoose";
-import { IReq } from "../../common/Interface/Ireq.interface";
 import {  FollowRequestInterface } from "../../common/Interface/follow.req.interface";
 import { StatusEnum } from "../../common/enums/user.enum";
 

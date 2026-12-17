@@ -9,6 +9,8 @@ import { redisService } from "./common/service/redis.service"
 import userRouter from "./module/user/user.controller"
 // import { gqlschema } from "./module/gql/schema.gql"
 // import { createHandler } from "graphql-http/lib/use/express"
+import postRouter from "./module/post/post.controller"
+import commentRouter from "./module/comments/com.controller"
 
 
 
@@ -24,7 +26,10 @@ const app=express()
 app.use(express.json())
 app.use("/auth",authRouter)
 app.use("/user",userRouter)
+app.use("/post",postRouter)
+app.use("/comment",commentRouter)
 app.use(globalHandlingError)
+
 
 
 

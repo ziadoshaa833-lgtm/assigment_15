@@ -22,8 +22,8 @@ export interface IUser{
     isprivate?:Boolean
     uniqename?:string
     username?:string
-    followRequest?:[{senderId:Types.ObjectId,
-                    status:StatusEnum}]
+    followRequest?:[{senderId:Types.ObjectId,  status:StatusEnum}]
+    
 
     
 }

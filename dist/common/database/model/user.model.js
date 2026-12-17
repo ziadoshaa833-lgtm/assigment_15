@@ -87,6 +87,5 @@ exports.userSchema = new mongoose_1.default.Schema({
             senderId: { type: mongoose_1.default.Schema.ObjectId, ref: "user" },
             status: { type: String, enum: Object.values(user_enum_1.StatusEnum), default: user_enum_1.StatusEnum.pending },
         }],
-});
-console.log(user_enum_1.StatusEnum.pending);
+}, { timestamps: true, });
 exports.usermodel = mongoose_1.default.model("user", exports.userSchema);

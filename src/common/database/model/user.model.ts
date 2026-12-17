@@ -1,6 +1,8 @@
 import mongoose,{Types} from "mongoose";
-import { IUser } from "../../Interface/Iuser.interface";
+
 import { RoleEnums, StatusEnum } from "../../enums/user.enum";
+
+import { IUser } from "../../Interface/Iuser.interface";
 
 
 
@@ -67,10 +69,12 @@ export const userSchema=new mongoose.Schema<IUser>({
         status:{type:String,enum:Object.values(StatusEnum),default:StatusEnum.pending},
         
     }],
+
      
 
-}
+},
+{timestamps:true,}
  
 )
-console.log(StatusEnum.pending)
-export const usermodel= mongoose.model("user",userSchema)
+
+export const usermodel= mongoose.model<IUser>("user",userSchema)

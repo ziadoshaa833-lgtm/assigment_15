@@ -1,7 +1,4 @@
 
-
-
-import { OAuth2Client, TokenPayload } from "google-auth-library";
 import { usermodel } from "../../common/database/model/user.model";
 import { DataBaseReposatory } from "../../common/database/reposatory/database.reposatory";
 import { BadRequestException, NotfoundException } from "../../common/exciption/Erorr.exciptions";
@@ -46,7 +43,7 @@ export class AuthService{
     await sendemail({to:adduser.email,subject:"signup",html:html})
     return {message:"signup successfully ",adduserjson}
     }
-    
+
 
     async login(body:IUser):Promise<{AccessToken:string,RefreshToken:string,message:string}>{
     let{email,password}=body

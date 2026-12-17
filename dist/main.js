@@ -14,10 +14,14 @@ const redis_service_1 = require("./common/service/redis.service");
 const user_controller_1 = __importDefault(require("./module/user/user.controller"));
 // import { gqlschema } from "./module/gql/schema.gql"
 // import { createHandler } from "graphql-http/lib/use/express"
+const post_controller_1 = __importDefault(require("./module/post/post.controller"));
+const com_controller_1 = __importDefault(require("./module/comments/com.controller"));
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
 app.use("/auth", auth_controller_1.default);
 app.use("/user", user_controller_1.default);
+app.use("/post", post_controller_1.default);
+app.use("/comment", com_controller_1.default);
 app.use(Handling_erorr_1.globalHandlingError);
 const limit = (0, express_rate_limit_1.default)({
     windowMs: 10 * 60 * 1000,
